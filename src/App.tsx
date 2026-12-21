@@ -540,10 +540,10 @@ export default function App() {
               <a href={waLink(pickedUnit ? `Halo, saya tertarik unit ${pickedUnit.code} tipe ${pickedUnit.type} di Cendana Residence 2, mohon info dan jadwal survey` : undefined)} target="_blank" rel="noopener" className="pulse-ring inline-flex items-center gap-2 rounded-full bg-[#22c55e] px-7 py-4 text-sm font-extrabold text-white transition hover:bg-[#16a34a]">
                 <MessageCircle size={18} /> WhatsApp {WA_DISPLAY}
               </a>
-              <a href="https://cendekiahoky.id" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full bg-[var(--gold-2)] px-7 py-4 text-sm font-extrabold text-[var(--forest)] transition hover:bg-[var(--gold)]">
-                Cendekia  Hoky . Com <ArrowUpRight size={17} />
+              <a href="https://wa.me/6285111689899" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full bg-[var(--gold-2)] px-7 py-4 text-sm font-extrabold text-[var(--forest)] transition hover:bg-[var(--gold)]">
+                Ingin Buat Website Seperti ini? <ArrowUpRight size={17} />
               </a>
-              <a href="https://www.instagram.com/cendekiahoky/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20">
+              <a href="https://www.instagram.com/cendekia_propertyhoki/" target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-4 text-sm font-bold text-white backdrop-blur transition hover:bg-white/20">
                 Instagram @cendekiahoky
               </a>
             </div>
