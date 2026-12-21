@@ -6,12 +6,12 @@ import {
 } from "lucide-react";
 import heroVideo from "./assets/hero.mp4";
 import promoPoster from "./assets/promo.jpg";
-import sitePlan from "./assets/site.jpg?width=1600";
-import typesPoster from "./assets/promo.jpg?width=900";
-import livingTv from "./assets/3.jpg?width=900";
-import terrace from "./assets/2.jpg?width=900";
-import kidsRoom from "./assets/4.jpg?width=900";
-import livingSofa from "./assets/1.jpg?width=900";
+import sitePlan from "./assets/site.jpg";
+import typesPoster from "./assets/promo.jpg";
+import livingTv from "./assets/3.jpg";
+import terrace from "./assets/2.jpg";
+import kidsRoom from "./assets/4.jpg";
+import livingSofa from "./assets/1.jpg";
 
 /* ---------- scroll reveal ---------- */
 function Reveal({ children, kind = "reveal", delay = 0, className = "" }: {
