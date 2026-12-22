@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -16,8 +16,9 @@
   --line:rgba(246,239,224,.16);
 }
 html{scroll-behavior:smooth}
-body{background:var(--forest);color:var(--cream);font-family:'Manrope',system-ui,sans-serif}
-.font-display{font-family:'Fraunces',Georgia,serif}
+body{background:var(--forest);color:var(--cream);font-family:var(--font-body,'Manrope'),system-ui,sans-serif} /* <-- BERUBAH */
+.font-display{font-family:var(--font-heading,'Fraunces'),Georgia,serif} /* <-- BERUBAH */
+.font-hero{font-family:var(--font-hero,'Playfair Display'),Georgia,serif} /* <-- BERUBAH */
 
 /* scroll reveal */
 .reveal{opacity:0;transform:translateY(44px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}

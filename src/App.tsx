@@ -5,13 +5,7 @@ import {
   Sparkles, Sun, Trophy, Wind, X, ZoomIn, ZoomOut,
 } from "lucide-react";
 import heroVideo from "./assets/hero.mp4";
-import promoPoster from "./assets/promo.jpg";
-import sitePlan from "./assets/site.jpg";
-import typesPoster from "./assets/promo.jpg";
-import livingTv from "./assets/3.jpg";
-import terrace from "./assets/2.jpg";
-import kidsRoom from "./assets/4.jpg";
-import livingSofa from "./assets/1.jpg";
+import { useSiteImages } from "./siteImages.ts"; // <-- BARU
 
 /* ---------- scroll reveal ---------- */
 function Reveal({ children, kind = "reveal", delay = 0, className = "" }: {
@@ -50,16 +44,17 @@ const UNIT_GROUPS: UnitGroup[] = [
   { id: "sport", title: "Dekat Sport Club", icon: <Trophy size={18} />, note: "Selangkah ke sport club & jogging track.", units: [{ code: "C1/2", type: "Damar" }, { code: "C2/9", type: "Damar" }, { code: "D1/9", type: "Banyan" }] },
 ];
 
-const GALLERY = [
-  { src: terrace, title: "Sudut Santai Pribadi", desc: "Teras kecil dengan roster wall — tempat kopi sore & ngobrol santai.", tall: true },
-  { src: livingTv, title: "Ruang Keluarga & Inner Courtyard", desc: "Pintu kaca besar membuka ke taman dalam, cahaya masuk sepanjang hari.", tall: false },
-  { src: kidsRoom, title: "Kamar Anak + Meja Belajar", desc: "Built-in wardrobe & meja belajar, rapi sejak hari pertama.", tall: true },
-  { src: livingSofa, title: "Smart Door Lock di Pintu Utama", desc: "Masuk rumah tanpa kunci fisik, dinding cermin bikin ruang terasa luas.", tall: false },
-];
+const GALLERY = [ // <-- BERUBAH
+  { key: "terrace", title: "Sudut Santai Pribadi", desc: "Teras kecil dengan roster wall — tempat kopi sore & ngobrol santai.", tall: true },
+  { key: "livingTv", title: "Ruang Keluarga & Inner Courtyard", desc: "Pintu kaca besar membuka ke taman dalam, cahaya masuk sepanjang hari.", tall: false },
+  { key: "kidsRoom", title: "Kamar Anak + Meja Belajar", desc: "Built-in wardrobe & meja belajar, rapi sejak hari pertama.", tall: true },
+  { key: "livingSofa", title: "Smart Door Lock di Pintu Utama", desc: "Masuk rumah tanpa kunci fisik, dinding cermin bikin ruang terasa luas.", tall: false },
+] as const; // <-- BERUBAH
 
 const PROMOS = ["FREE PPN 100%", "FREE BPHTB", "FREE Biaya KPR", "FREE SHM & AJB", "FREE Kanopi", "FREE AC 1 Unit", "FREE Smart Door Lock", "Hold Unit Cukup 3 Juta"];
 
 export default function App() {
+  const images = useSiteImages(); // <-- BARU
   const [scrollY, setScrollY] = useState(0);
   const [vh, setVh] = useState(800);
   const [typeId, setTypeId] = useState<string>("banyan");
@@ -110,7 +105,7 @@ export default function App() {
       style={{ boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" }}>
 
       {/* scroll progress */}
-      <div className="fixed left-0 top-0 z-[60] h-[3px] bg-gradient-to-r from-[var(--gold)] to-[var(--gold-2)]" style={{ width: `${progress * 100}%` }} />
+      <div className="fixed left-0 top-0 z-[60] h- bg-gradient-to-r from-[var(--gold)] to-[var(--gold-2)]" style={{ width: `${progress * 100}%` }} />
 
       {/* header */}
       <header data-safe-area-sticky-top className="sticky z-50 border-b border-[var(--line)] bg-[rgba(6,35,26,.72)] backdrop-blur-xl"
@@ -118,16 +113,16 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-8">
           <a href="#atas" className="leading-none">
             <span className="font-display text-lg font-semibold tracking-wide">Cendana <span className="gold-grad italic">Residence 2</span></span>
-            <span className="mt-0.5 block text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--cream)]/60">cendekiahoky.id · by Kalindo Land</span>
+            <span className="mt-0.5 block text- font-bold uppercase tracking-[0.28em] text-[var(--cream)]/60">cendekiahoky.id · by Kalindo Land</span>
           </a>
-          <nav className="ml-auto hidden items-center gap-6 text-[13px] font-semibold text-[var(--cream)]/80 md:flex">
+          <nav className="ml-auto hidden items-center gap-6 text- font-semibold text-[var(--cream)]/80 md:flex">
             <a className="hover:text-[var(--gold-2)]" href="#promo">Promo</a>
             <a className="hover:text-[var(--gold-2)]" href="#tipe">Tipe Rumah</a>
             <a className="hover:text-[var(--gold-2)]" href="#unit">Unit Favorit</a>
             <a className="hover:text-[var(--gold-2)]" href="#galeri">Galeri</a>
-            <a className="hover:text-[var(--gold-2)]" href="#siteplan">Site Plan</a>
+            <a className="hover:text-[var(--gold-2)]" href="#siteplan">Site Plan</a> {/* <-- BERUBAH */}
           </nav>
-          <a href={waLink()} target="_blank" rel="noopener" className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[var(--gold-2)] px-4 py-2 text-[13px] font-extrabold text-[var(--forest)] transition hover:bg-[var(--gold)] md:ml-0">
+          <a href={waLink()} target="_blank" rel="noopener" className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[var(--gold-2)] px-4 py-2 text- font-extrabold text-[var(--forest)] transition hover:bg-[var(--gold)] md:ml-0">
             <MessageCircle size={15} /> Jadwalkan Survey
           </a>
         </div>
@@ -138,7 +133,7 @@ export default function App() {
         <div className="sticky top-0 h-screen overflow-hidden">
           <div className="absolute inset-0 will-change-transform"
             style={{ transform: `scale(${1 + heroP * 0.45}) translateY(${heroP * 6}%)`, filter: `brightness(${1 - heroP * 0.45})` }}>
-            <video ref={videoRef} src={heroVideo} poster={promoPoster}
+            <video ref={videoRef} src={heroVideo} poster={images.promo}
               autoPlay muted loop playsInline preload="auto"
               aria-label="Video Cendana Residence 2"
               className="absolute inset-0 h-full w-full object-cover" />
@@ -154,11 +149,11 @@ export default function App() {
           <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-14 sm:px-8 sm:pb-20"
             style={{ transform: `translateY(${-heroP * 120}px)`, opacity: 1 - heroP * 1.15 }}>
             <Reveal>
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/50 bg-black/30 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--gold-2)] backdrop-blur">
+              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/50 bg-black/30 px-4 py-1.5 text- font-extrabold uppercase tracking-[0.22em] text-[var(--gold-2)] backdrop-blur">
                 <Sparkles size={14} /> Special Promo · Free PPN 100%
               </p>
             </Reveal>
-            <h1 className="font-display max-w-4xl text-[clamp(2.6rem,8.5vw,6.2rem)] font-medium leading-[0.98]">
+            <h1 className="font-hero max-w-4xl text-[clamp(2.6rem,8.5vw,6.2rem)] font-medium leading-[0.98]">
               Rumah Modern Minimalis <span className="gold-grad italic">Siap Huni</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--cream)]/85 sm:text-lg">
@@ -180,11 +175,11 @@ export default function App() {
             </div>
           </div>
 
-          <div className="absolute bottom-5 right-5 z-10 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-white/70 sm:right-8"
+          <div className="absolute bottom-5 right-5 z-10 flex items-center gap-2 text- font-bold uppercase tracking-[0.25em] text-white/70 sm:right-8"
             style={{ opacity: 1 - heroP * 2 }}>
             Scroll <ArrowDown size={15} className="animate-bounce" />
           </div>
-          <div className="pointer-events-none absolute right-8 top-24 z-0 hidden select-none font-display text-[7rem] font-semibold italic leading-none text-stroke lg:block"
+          <div className="pointer-events-none absolute right-8 top-24 z-0 hidden select-none font-display text- font-semibold italic leading-none text-stroke lg:block"
             style={{ transform: `translateY(${heroP * 160}px)` }}>Banyan</div>
         </div>
       </section>
@@ -193,7 +188,7 @@ export default function App() {
       <div id="promo" className="relative z-10 -mt-2 border-y border-[var(--gold)]/30 bg-[var(--gold-2)] py-3.5 text-[var(--forest)]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-2 px-4 sm:px-8">
           {PROMOS.map((p) => (
-            <span key={p} className="flex items-center gap-2 text-[13px] font-extrabold uppercase tracking-wider">
+            <span key={p} className="flex items-center gap-2 text- font-extrabold uppercase tracking-wider">
               <Leaf size={14} /> {p}
             </span>
           ))}
@@ -204,8 +199,8 @@ export default function App() {
       <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-8 sm:py-28">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal kind="reveal-l" className="relative">
-            <div className="overflow-hidden rounded-[2rem]">
-              <img src={terrace} alt="Sudut santai pribadi dengan meja, kursi, dan tanaman" className="aspect-[4/5] w-full object-cover will-change-transform sm:aspect-[5/6]"
+            <div className="overflow-hidden rounded-">
+              <img src={images.terrace} alt="Sudut santai pribadi dengan meja, kursi, dan tanaman" className="aspect-[4/5] w-full object-cover will-change-transform sm:aspect-[5/6]"
                 style={{ transform: `scale(1.15) translateY(${Math.max(-40, Math.min(40, (scrollY - vh * 1.6) * -0.04))}px)` }} />
             </div>
             <div className="floaty absolute -bottom-5 left-5 rounded-2xl bg-[var(--cream)] px-5 py-4 text-[var(--ink)] shadow-2xl">
@@ -256,7 +251,7 @@ export default function App() {
       <section className="bg-[var(--cream)] text-[var(--ink)]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1fr_1.15fr]">
           <Reveal kind="reveal-zoom" className="relative mx-auto w-full max-w-md">
-            <img src={promoPoster} alt="Poster promo Free PPN 100% Cendana Residence" className="w-full rounded-[1.6rem] shadow-[0_35px_70px_-20px_rgba(6,35,26,.45)]" />
+            <img src={images.promo} alt="Poster promo Free PPN 100% Cendana Residence" className="w-full rounded-[1.6rem] shadow-[0_35px_70px_-20px_rgba(6,35,26,.45)]" />
             <span className="absolute -right-3 -top-3 rotate-6 rounded-full bg-red-600 px-4 py-2 text-sm font-extrabold text-white shadow-lg">FREE PPN 100%</span>
           </Reveal>
           <div>
@@ -306,7 +301,7 @@ export default function App() {
                     : "border-[var(--line)] bg-white/[0.04] hover:border-[var(--gold)]/50 hover:bg-white/[0.07]"}`}>
                   <div className="flex items-start justify-between gap-3">
                     <span className="font-display text-3xl font-semibold uppercase tracking-wide">{t.name}</span>
-                    {t.id === "banyan" && <span className="rounded-full bg-red-600 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-white">Favorit</span>}
+                    {t.id === "banyan" && <span className="rounded-full bg-red-600 px-3 py-1 text- font-extrabold uppercase tracking-wider text-white">Favorit</span>}
                   </div>
                   <p className={`mt-1 text-sm font-semibold ${active ? "text-[var(--muted)]" : "text-[var(--cream)]/60"}`}>{t.tag}</p>
                   <div className="mt-5 flex gap-6 text-sm font-bold">
@@ -351,7 +346,7 @@ export default function App() {
         </Reveal>
 
         <Reveal className="mx-auto mt-12 max-w-xl">
-          <img src={typesPoster} alt="Poster harga Mahoni 1,3 M, Banyan 1,4 M, Gaharu 1,6 M" className="w-full rounded-[1.6rem] border border-[var(--line)] shadow-2xl" />
+          <img src={images.types} alt="Poster harga Mahoni 1,3 M, Banyan 1,4 M, Gaharu 1,6 M" className="w-full rounded-[1.6rem] border border-[var(--line)] shadow-2xl" />
         </Reveal>
       </section>
 
@@ -361,7 +356,7 @@ export default function App() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-8 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <Reveal>
-              <p className="inline-flex items-center gap-2 rounded-full bg-[var(--forest)] px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.22em] text-[var(--gold-2)]">
+              <p className="inline-flex items-center gap-2 rounded-full bg-[var(--forest)] px-4 py-1.5 text- font-extrabold uppercase tracking-[0.22em] text-[var(--gold-2)]">
                 <Flame size={14} /> Tersedia Unit Rucon dengan Furnish
               </p>
               <h2 className="font-display mt-5 text-[clamp(2.2rem,6vw,4rem)] font-medium leading-[1.02]">
@@ -423,7 +418,7 @@ export default function App() {
                   const active = pickedUnit?.code === u.code;
                   return (
                     <button key={u.code} onClick={() => setPickedUnit(u)} aria-pressed={active}
-                      className={`min-w-[104px] rounded-2xl border px-5 py-4 text-left transition duration-300 ${active
+                      className={`min-w- rounded-2xl border px-5 py-4 text-left transition duration-300 ${active
                         ? "scale-[1.04] border-[var(--gold)] bg-[var(--gold-2)] text-[var(--forest)] shadow-[0_18px_35px_-12px_rgba(242,201,76,.6)]"
                         : "border-[var(--line)] bg-[var(--forest-2)] hover:border-[var(--gold)]/60"}`}>
                       <span className="font-display block text-2xl font-semibold">{u.code}</span>
@@ -471,12 +466,12 @@ export default function App() {
             {GALLERY.map((g, i) => (
               <Reveal key={g.title} delay={i * 100} className={i % 2 === 1 ? "lg:mt-12" : ""}>
                 <button onClick={() => setLightbox(i)} className="group relative block w-full overflow-hidden rounded-[1.5rem] text-left">
-                  <img src={g.src} alt={g.title} className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-110" />
+                  <img src={images[g.key]} alt={g.title} className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-110" />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                   <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur transition group-hover:bg-[var(--gold-2)] group-hover:text-[var(--forest)]"><Expand size={16} /></span>
                   <span className="absolute inset-x-0 bottom-0 p-5">
                     <span className="font-display block text-xl font-semibold leading-snug text-white">{g.title}</span>
-                    <span className="mt-1 block text-[13px] leading-relaxed text-white/75">{g.desc}</span>
+                    <span className="mt-1 block text- leading-relaxed text-white/75">{g.desc}</span>
                   </span>
                 </button>
               </Reveal>
@@ -495,7 +490,7 @@ export default function App() {
           <Reveal delay={100}>
             <div className="flex items-center gap-2">
               <button aria-label="Perkecil site plan" onClick={() => setPlanZoom((z) => Math.max(1, +(z - 0.5).toFixed(1)))} className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-white/[0.05] transition hover:border-[var(--gold)]"><ZoomOut size={18} /></button>
-              <span className="min-w-[52px] text-center text-sm font-extrabold">{Math.round(planZoom * 100)}%</span>
+              <span className="min-w- text-center text-sm font-extrabold">{Math.round(planZoom * 100)}%</span>
               <button aria-label="Perbesar site plan" onClick={() => setPlanZoom((z) => Math.min(3, +(z + 0.5).toFixed(1)))} className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-white/[0.05] transition hover:border-[var(--gold)]"><ZoomIn size={18} /></button>
               <button onClick={() => setPlanOpen(true)} className="ml-1 inline-flex items-center gap-2 rounded-full bg-[var(--gold-2)] px-5 py-3 text-sm font-extrabold text-[var(--forest)] transition hover:bg-[var(--gold)]"><Maximize2 size={16} /> Layar Penuh</button>
             </div>
@@ -504,7 +499,7 @@ export default function App() {
 
         <Reveal kind="reveal-zoom">
           <div className="mt-9 overflow-auto rounded-[1.8rem] border border-[var(--line)] bg-[#0b3d2a]" style={{ maxHeight: "78vh" }}>
-            <img src={sitePlan} alt="Site plan Cendana Residence 2" className="block transition-[width] duration-500"
+            <img src={images.site} alt="Site plan Cendana Residence 2" className="block transition-[width] duration-500"
               style={{ width: `${planZoom * 100}%`, maxWidth: "none" }} />
           </div>
         </Reveal>
@@ -583,7 +578,7 @@ export default function App() {
         <div className="fixed inset-0 z-[80] overflow-y-auto bg-black/92 pt-[max(1rem,var(--safe-area-inset-top))] pb-6 backdrop-blur" role="dialog" aria-label={GALLERY[lightbox].title}>
           <div className="flex min-h-full items-center justify-center px-4">
             <figure className="w-full max-w-2xl">
-              <img src={GALLERY[lightbox].src} alt={GALLERY[lightbox].title}
+              <img src={images[GALLERY[lightbox].key]} alt={GALLERY[lightbox].title}
                 className="mx-auto w-auto max-w-full rounded-2xl object-contain max-h-[calc(100dvh-var(--safe-area-inset-top)-10rem)]" />
               <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
                 <span>
@@ -609,7 +604,7 @@ export default function App() {
               <p className="font-display text-2xl font-semibold">Cendana Residence 2 — Site Plan</p>
               <button onClick={() => setPlanOpen(false)} className="inline-flex items-center gap-2 rounded-full bg-[var(--gold-2)] px-5 py-2.5 text-sm font-extrabold text-[var(--forest)]"><X size={16} /> Tutup</button>
             </div>
-            <img src={sitePlan} alt="Site plan Cendana Residence 2 layar penuh" className="w-full rounded-2xl" />
+            <img src={images.site} alt="Site plan Cendana Residence 2 layar penuh" className="w-full rounded-2xl" />
           </div>
         </div>
       )}
